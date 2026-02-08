@@ -30,18 +30,20 @@
 
             <!-- Left Side -->
             <div class="col-md-7 col-lg-7" style="height: 450px; overflow: scroll;">
-
+                
+                {% for task in tasks %}
                 <div class="card m-1 ">
                     <div class="card-body d-flex align-items-center justify-content-between">
 
                         <div>
-                            <h5>This is some Task</h5>
+                            <h5>{{ task.task }}</h5>
                         </div>
 
                         <div>
-                            <a class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
-                            <a class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                            <a class="btn btn-primary"><i class="fa fa-pencil"></i></a>
+                            <a href="{% url 'mark_as_done' task.pk %}" class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
+                            <a href="{% url 'edit_task' task.pk %}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>
+                            <a href="{% url 'delete_task' task.pk %}" class="btn btn-danger"><i class="fa fa-trash"></i></a>
+                            
 
                         </div>
                         
@@ -52,17 +54,23 @@
                     </div>
                 </div>
 
+                {% endfor %}
+
             </div>
 
             <!-- Right Side -->
             <div class="col-md-5 col-lg-5">
+
                 <h5 class="m-1">Completed Tasks</h5>
 
+                {% for completed_task in completed_tasks %}
                 <div class="card m-1">
-                    <div class="card-body p-3">
-                        These are Completed Tasks
+                    <div class="card-body p-3 d-flex align-items-center justify-content-between">
+                        <h5>{{ completed_task }}</h5>
+                        <a href="{% url 'mark_as_undone' completed_task.pk %}" class="btn btn-danger"><i class="fa fa-times"></i> Mark as Not Done</a>
                     </div>
                 </div>
+                {% endfor %}
             </div>
 
         </div>
@@ -71,16 +79,14 @@
 
             <div class="col-md-6 col-lg-6">
 
-                <form action="">
+                <form action="{% url 'addTask' %}" method="POST">
+                    {% csrf_token %}
                     <div class="form-group">
 
-                        <input type="text" class="form-control" placeholder="Add a task">
+                        <input type="text" name= "task" class="form-control" placeholder="Add a task">
                         <br>
-                        <button class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Add</button>
+                        <button type="submit"  class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Add</button>
                         
-
-
-
                     </div>
                 </form>
 
